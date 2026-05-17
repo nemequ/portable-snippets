@@ -110,6 +110,34 @@ test_endian_from_le(const MunitParameter params[], void* data) {
 }
 
 static MunitResult
+test_endian_sizet(const MunitParameter params[], void* data) {
+  (void) params;
+  (void) data;
+
+  if (sizeof(size_t) > sizeof(psnip_uint32_t)) {
+    munit_assert_size(
+        psnip_endian_le_sizet((size_t) test_data_64.value),
+        ==,
+        (size_t) psnip_endian_le64(test_data_64.value));
+    munit_assert_size(
+        psnip_endian_be_sizet((size_t) test_data_64.value),
+        ==,
+        (size_t) psnip_endian_be64(test_data_64.value));
+  } else {
+    munit_assert_size(
+        psnip_endian_le_sizet((size_t) test_data_32.value),
+        ==,
+        (size_t) psnip_endian_le32(test_data_32.value));
+    munit_assert_size(
+        psnip_endian_be_sizet((size_t) test_data_32.value),
+        ==,
+        (size_t) psnip_endian_be32(test_data_32.value));
+  }
+
+  return MUNIT_OK;
+}
+
+static MunitResult
 test_endian_match_rt(const MunitParameter params[], void* data) {
   (void) params;
   (void) data;
@@ -126,6 +154,7 @@ static MunitTest test_suite_tests[] = {
   { (char*) "/endian/swap/random", test_endian_swap_random, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL },
   { (char*) "/endian/from-be", test_endian_from_be, NULL, NULL, MUNIT_TEST_OPTION_SINGLE_ITERATION, NULL },
   { (char*) "/endian/from-le", test_endian_from_le, NULL, NULL, MUNIT_TEST_OPTION_SINGLE_ITERATION, NULL },
+  { (char*) "/endian/sizet", test_endian_sizet, NULL, NULL, MUNIT_TEST_OPTION_SINGLE_ITERATION, NULL },
   { (char*) "/endian/match-rt", test_endian_match_rt, NULL, NULL, MUNIT_TEST_OPTION_SINGLE_ITERATION, NULL },
   { NULL, NULL, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL }
 };
