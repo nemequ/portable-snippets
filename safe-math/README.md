@@ -181,4 +181,4 @@ This module will use the above APIs if available.
 ## C++
 
  * [SafeInt](https://safeint.codeplex.com/)
- * [Boost Safe Numerics](http://blincubator.com/bi_library/safe-numerics/?gform_post_id=426)
+ * [Boost Safe Numerics](https://blincubator.com/bi_library/safe-numerics/?gform_post_id=426)

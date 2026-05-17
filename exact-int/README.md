@@ -24,7 +24,7 @@ If are looking for a more complete portable implementation of
 are several projects which aim to provide a more complete
 implementation, including:
 
- * [pstdint.h](http://www.azillionmonkeys.com/qed/pstdint.h) (BSD-3)
+ * [pstdint.h](https://www.azillionmonkeys.com/qed/pstdint.h) (BSD-3)
  * [msinttypes](https://code.google.com/archive/p/msinttypes/) (BSD-3)
 
 Feel free to file a PR if I'm missing anything.

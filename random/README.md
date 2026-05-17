@@ -26,7 +26,7 @@ support without actually generating anything).
 
 This will try various methods.  Currently, this means:
 
- * [`RtlGenRandom()`](http://msdn.microsoft.com/en-us/library/windows/desktop/aa387694%28v=vs.85%29.aspx) on Windows
+ * [`RtlGenRandom()`](https://learn.microsoft.com/en-us/windows/win32/api/ntsecapi/nf-ntsecapi-rtlgenrandom) on Windows
  * `getrandom()` on Solaris >= 11.3 (**TODO**), Linux >= 3.17
  * `arc4random()` on some BSDs (**TODO**)
  * [AES-NI](https://software.intel.com/en-us/articles/intel-advanced-encryption-standard-aes-instructions-set/) on CPUs which support it

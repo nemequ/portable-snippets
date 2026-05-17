@@ -14,7 +14,7 @@ Knowledge about how to do this portably basically comes from:
 
  * [scottt/debugbreak](https://github.com/scottt/debugbreak/).
  * GLib's [G_BREAKPOINT](https://developer.gnome.org/glib/stable/glib-Warnings-and-Assertions.html#G-BREAKPOINT:CAPS) macro.
- * [TI's Wiki](http://processors.wiki.ti.com/index.php/Software_Breakpoints_in_the_IDE)
+ * [TI's Wiki](https://processors.wiki.ti.com/index.php/Software_Breakpoints_in_the_IDE)
  * Assorted compiler documentation.
 
 On non-hosted platforms we *may* have to fall back on
