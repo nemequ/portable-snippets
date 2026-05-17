@@ -23,13 +23,13 @@
 #  if defined(__STDC_NO_THREADS__) && __STDC_NO_THREADS__
 #  elif defined(__EMSCRIPTEN__)
 #  elif defined(__has_include)
-#    if __has_include(<threads.h>)
+#    if __has_include(<threads.h>) && !defined(_MSC_VER)
 #      if !defined(__GLIBC__) || (defined(__GLIBC__) && defined(PSNIP_ENABLE_PTHREADS))
 #        include <threads.h>
 #        define PSNIP_ONCE_BACKEND PSNIP_ONCE__BACKEND_C11
 #      endif
 #    endif
-#  elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201102L) && !defined(__STDC_NO_THREADS__)
+#  elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201102L) && !defined(__STDC_NO_THREADS__) && !defined(_MSC_VER)
 #    if (defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 16)))
 /* stdc-predef.h didn't include __STDC_NO_THREADS__ until 2.16. */
 #    else
