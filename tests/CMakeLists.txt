@@ -166,6 +166,7 @@ function(psnip_add_tests)
   endif()
 endfunction(psnip_add_tests)
 
+psnip_add_tests(TARGET exact-int  SOURCES exact-int.c)
 psnip_add_tests(TARGET endian     SOURCES endian.c)
 psnip_add_tests(TARGET atomic     SOURCES atomic.c)
 psnip_add_tests(TARGET builtin    SOURCES builtin.c

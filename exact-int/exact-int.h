@@ -7,7 +7,7 @@
  *   details, see the Creative Commons Zero 1.0 Universal license at
  *   https://creativecommons.org/publicdomain/zero/1.0/
  *
- * This header tries to define psnip_(u)int(8|16|32|64)_t to
+ * This header tries to define psnip_(u)int(8|16|24|32|64)_t to
  * appropriate types given your system.  For most systems this means
  * including <stdint.h> and adding a few preprocessor definitions, but
  * when that isn't an option things get a bit more complicated.
@@ -39,6 +39,12 @@
 #  endif
 #  if defined(psnip_uint64_t)
 #    undef psnip_uint64_t
+#  endif
+#  if defined(psnip_int24_t)
+#    undef psnip_int24_t
+#  endif
+#  if defined(psnip_uint24_t)
+#    undef psnip_uint24_t
 #  endif
 
 #  if !defined(PSNIP_EXACT_INT_HAVE_STDINT)
@@ -187,6 +193,31 @@
 #        error Unable to locate 16-bit unsigned integer type.
 #      endif
 #    endif
+#    if !defined(psnip_int24_t)
+#      if defined(INT_MIN) && defined(INT_MAX) && (INT_MIN == (-8388607-1)) && (INT_MAX == 8388607)
+#        define psnip_int24_t int
+#      elif defined(SHRT_MIN) && defined(SHRT_MAX) && (SHRT_MIN == (-8388607-1)) && (SHRT_MAX == 8388607)
+#        define psnip_int24_t short
+#      elif defined(LONG_MIN) && defined(LONG_MAX) && (LONG_MIN == (-8388607-1)) && (LONG_MAX == 8388607)
+#        define psnip_int24_t long
+#      elif defined(LLONG_MIN) && defined(LLONG_MAX) && (LLONG_MIN == (-8388607-1)) && (LLONG_MAX == 8388607)
+#        define psnip_int24_t long long
+#      endif
+#    endif
+#    if !defined(psnip_uint24_t)
+#      if defined(UINT_MAX) && (UINT_MAX == 16777215U)
+#        define psnip_uint24_t unsigned int
+#      elif defined(USHRT_MAX) && (USHRT_MAX == 16777215U)
+#        define psnip_uint24_t unsigned short
+#      elif defined(ULONG_MAX) && (ULONG_MAX == 16777215U)
+#        define psnip_uint24_t unsigned long
+#      elif defined(ULLONG_MAX) && (ULLONG_MAX == 16777215ULL)
+#        define psnip_uint24_t unsigned long long
+#      endif
+#    endif
+#    if defined(psnip_int24_t) && defined(psnip_uint24_t)
+#      define PSNIP_EXACT_INT_HAVE_24
+#    endif
 #    if !defined(psnip_int32_t)
 #      if defined(CHAR_MIN) && defined(CHAR_MAX) && (CHAR_MIN == (-2147483647-1)) && (CHAR_MAX == 2147483647)
 #        define psnip_int32_t char
@@ -245,6 +276,26 @@
 #        define psnip_uint64_t unsigned long long
 #      else
 #        error Unable to locate 64-bit unsigned integer type.
+#      endif
+#    endif
+#  endif
+
+  /* Optional 24-bit types (e.g. eZ80); omitted when unavailable. */
+#  if !defined(psnip_int24_t) && !defined(psnip_uint24_t)
+#    if defined(__INT24_TYPE__) && defined(__UINT24_TYPE__)
+#      define psnip_int24_t __INT24_TYPE__
+#      define psnip_uint24_t __UINT24_TYPE__
+#      define PSNIP_EXACT_INT_HAVE_24
+#    elif defined(__SIZEOF_INT__) && (__SIZEOF_INT__ == 3)
+#      include <limits.h>
+#      if defined(INT_MIN) && defined(INT_MAX) && (INT_MIN == (-8388607-1)) && (INT_MAX == 8388607)
+#        define psnip_int24_t int
+#      endif
+#      if defined(UINT_MAX) && (UINT_MAX == 16777215U)
+#        define psnip_uint24_t unsigned int
+#      endif
+#      if defined(psnip_int24_t) && defined(psnip_uint24_t)
+#        define PSNIP_EXACT_INT_HAVE_24
 #      endif
 #    endif
 #  endif
