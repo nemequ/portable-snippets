@@ -53,6 +53,15 @@ Modules can be used in isolation, though some do work better together,
 so if you can keep the whole repository together instead of just
 copying a single file we recommend you do so.
 
+### Compiler notes
+
+Some modules (for example `safe-math`) rely on GCC/Clang builtins such as
+`__builtin_add_overflow`. Intel classic compilers (pre-OneAPI) may pick an
+older GCC compatibility mode from your `PATH` and omit these builtins; the
+`-gcc-name=/path/to/gcc` flag selects a newer GCC. PGI/NVIDIA HPC compilers
+may not provide the builtins at all — use GCC or Clang for those modules, or
+see [issue #45](https://github.com/nemequ/portable-snippets/issues/45).
+
 Please don't be shy about filing issues about any of these; if you
 have problems it's likely others will, as well, so we would like to
 fix them.
