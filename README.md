@@ -63,6 +63,21 @@ new, take a look at the ["enhancement"
 issues](https://github.com/nemequ/portable-snippets/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
 in our issue tracker for ideas.
 
+## Versioning
+
+Portable Snippets is a header-only collection without formal semver releases.
+Each module is vendored by copying its directory into your tree, so the
+**git commit (or tag) you vendor** is your version pin. When updating, diff
+the module headers you use (for example `safe-math/safe-math.h`) against your
+previous copy and run your test suite. Breaking changes are discussed in
+issues and pull requests; there is no separate changelog file today.
+
+Some modules expose optional feature macros in their headers (for example
+`PSNIP_SAFE_HAVE_BUILTIN_OVERFLOW` in safe-math); those reflect toolchain
+capabilities, not library release numbers.
+
+## Related projects
+
 Some things don't really fit this repository, so here are a few
 small-ish projects for doing things portably which you may be
 interested in:
