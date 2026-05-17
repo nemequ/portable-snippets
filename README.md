@@ -5,6 +5,9 @@ for performing various common tasks which are typically OS,
 architecture, and/or compiler-dependent.  Basically, our goal is to
 move those annoying preprocessor conditionals from your code to ours.
 
+The snippets are implemented in C, but the headers use `extern "C"` guards
+and are meant to be included from C++ as well as C.
+
 Modules have no fixed target (such as C89) since that would preclude
 some functionality; instead, we simply try to provide the widest
 support we can for each module.  If you have a platform which isn't
