@@ -11,9 +11,9 @@ most platforms.  Current back-ends include:
  * OpenMP (using critical sections; there is no atomic CAS)
 
 This is sufficient to support most modern, actively developed
-compilers.  [PGI C/C++ Compiler](http://www.pgroup.com/), which
+compilers.  [PGI C/C++ Compiler](https://www.pgroup.com/), which
 [doesn't currently support
-atomics](http://www.pgroup.com/userforum/viewtopic.php?t=5504) but
+atomics](https://www.pgroup.com/userforum/viewtopic.php?t=5504) but
 hopefully will soon, in the meantime you can use the OpenMP backend
 (just pass `-mp` to the compiler).
 
