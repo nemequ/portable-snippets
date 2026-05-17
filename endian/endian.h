@@ -29,6 +29,11 @@
 #  endif
 #endif
 
+#if !defined(PSNIP_ENDIAN_SIZE_T)
+#  include <stddef.h>
+#  define PSNIP_ENDIAN_SIZE_T 1
+#endif
+
 #if !defined(PSNIP_BUILTIN_H)
 #  include "../builtin/builtin.h"
 #endif
@@ -179,6 +184,20 @@ PSNIP_ENDIAN__DEFINE_LE_FUNC(64)
 PSNIP_ENDIAN__DEFINE_BE_FUNC(16)
 PSNIP_ENDIAN__DEFINE_BE_FUNC(32)
 PSNIP_ENDIAN__DEFINE_BE_FUNC(64)
+
+PSNIP_ENDIAN__FUNCTION
+size_t psnip_endian_le_sizet(size_t v) {
+  if (sizeof(size_t) > sizeof(psnip_uint32_t))
+    return (size_t) psnip_endian_le64((psnip_uint64_t) v);
+  return (size_t) psnip_endian_le32((psnip_uint32_t) v);
+}
+
+PSNIP_ENDIAN__FUNCTION
+size_t psnip_endian_be_sizet(size_t v) {
+  if (sizeof(size_t) > sizeof(psnip_uint32_t))
+    return (size_t) psnip_endian_be64((psnip_uint64_t) v);
+  return (size_t) psnip_endian_be32((psnip_uint32_t) v);
+}
 #elif PSNIP_ENDIAN_ORDER == PSNIP_ENDIAN_LITTLE
 #  define psnip_endian_le16(v) ((psnip_uint16_t) (v))
 #  define psnip_endian_le32(v) ((psnip_uint32_t) (v))
@@ -195,6 +214,16 @@ PSNIP_ENDIAN__DEFINE_BE_FUNC(64)
 #  define psnip_endian_be64(v) ((psnip_uint64_t) (v))
 #else
 #  error Unknown endianness.
+#endif
+
+#if !defined(PSNIP_ENDIAN_FORCE_RT) && defined(PSNIP_ENDIAN_ORDER)
+#  if sizeof(size_t) > sizeof(psnip_uint32_t)
+#    define psnip_endian_le_sizet(v) ((size_t) psnip_endian_le64((psnip_uint64_t) (v)))
+#    define psnip_endian_be_sizet(v) ((size_t) psnip_endian_be64((psnip_uint64_t) (v)))
+#  else
+#    define psnip_endian_le_sizet(v) ((size_t) psnip_endian_le32((psnip_uint32_t) (v)))
+#    define psnip_endian_be_sizet(v) ((size_t) psnip_endian_be32((psnip_uint32_t) (v)))
+#  endif
 #endif
 
 #endif /* !defined(PSNIP_ENDIAN_H) */
