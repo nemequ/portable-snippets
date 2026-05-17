@@ -11,6 +11,32 @@ support we can for each module.  If you have a platform which isn't
 supported for a particular feature but could be, please let us know;
 we'd be happy to try to work out a way to support it.
 
+## How to use
+
+Portable Snippets is **not** a single library you link against. Each module is a
+small set of `.h` and `.c` files meant to be **copied into your project** (or
+vendored as a subtree). The top-level `tests/` tree is a CMake project used to
+run the module test suite in CI; it does not install a `libportable-snippets`
+target.
+
+Typical workflow:
+
+1. Pick a module (for example [`cpu/`](cpu/)) and read its README for
+   dependencies.
+2. Copy that module's directory and any dependencies it lists into your tree.
+3. `#include` the module header and compile its `.c` file with your target.
+
+The `cpu` module depends on [`once/`](once/). With the repository layout kept
+intact:
+
+```c
+#include "once/once.h"
+#include "cpu/cpu.h"
+```
+
+Add `cpu/cpu.c` (and any `.c` files from dependencies) to your build. Modules
+that differ from this pattern note it in their README.
+
 Everything is tested continuously with various versions of GCC, Clang,
 and PGI ([on Travis
 CI](https://travis-ci.org/nemequ/portable-snippets)), MSVC ([on
