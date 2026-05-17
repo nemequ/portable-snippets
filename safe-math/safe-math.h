@@ -370,7 +370,7 @@ typedef psnip_safe_uint128_t psnip_safe_ullong_larger;
 #undef PSNIP_SAFE_HAVE_LARGER_ULLONG
 #endif
 
-#if defined(PSNIP_SAFE_SIZE_MAX)
+#if defined(PSNIP_SAFE_SIZE_MAX) && !defined(__INTEL_COMPILER)
 #define PSNIP_SAFE_HAVE_LARGER_SIZE
 #if PSNIP_SAFE_IS_LARGER(PSNIP_SAFE_SIZE_MAX, USHRT_MAX)
 typedef unsigned short psnip_safe_size_larger;
