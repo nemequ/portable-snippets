@@ -283,6 +283,7 @@ psnip_clock_wall_get_time (struct PsnipClockTimespec* res) {
 #elif defined(PSNIP_CLOCK_WALL_METHOD) && PSNIP_CLOCK_WALL_METHOD == PSNIP_CLOCK_METHOD_TIME
   res->seconds = time(NULL);
   res->nanoseconds = 0;
+  return 0;
 #elif defined(PSNIP_CLOCK_WALL_METHOD) && PSNIP_CLOCK_WALL_METHOD == PSNIP_CLOCK_METHOD_GETTIMEOFDAY
   struct timeval tv;
 
@@ -291,11 +292,10 @@ psnip_clock_wall_get_time (struct PsnipClockTimespec* res) {
 
   res->seconds = tv.tv_sec;
   res->nanoseconds = tv.tv_usec * 1000;
+  return 0;
 #else
   return -2;
 #endif
-
-  return 0;
 }
 
 PSNIP_CLOCK__FUNCTION psnip_uint32_t
@@ -326,6 +326,7 @@ psnip_clock_cpu_get_time (struct PsnipClockTimespec* res) {
     return -5;
   res->seconds = t / CLOCKS_PER_SEC;
   res->nanoseconds = (t % CLOCKS_PER_SEC) * (PSNIP_CLOCK_NSEC_PER_SEC / CLOCKS_PER_SEC);
+  return 0;
 #elif defined(PSNIP_CLOCK_CPU_METHOD) && PSNIP_CLOCK_CPU_METHOD == PSNIP_CLOCK_METHOD_GETPROCESSTIMES
   FILETIME CreationTime, ExitTime, KernelTime, UserTime;
   LARGE_INTEGER date, adjust;
@@ -341,19 +342,19 @@ psnip_clock_cpu_get_time (struct PsnipClockTimespec* res) {
 
   res->seconds = date.QuadPart / 10000000;
   res->nanoseconds = (date.QuadPart % 10000000) * (PSNIP_CLOCK_NSEC_PER_SEC / 100);
+  return 0;
 #elif PSNIP_CLOCK_CPU_METHOD == PSNIP_CLOCK_METHOD_GETRUSAGE
   struct rusage usage;
   if (getrusage(RUSAGE_SELF, &usage) != 0)
     return -8;
 
   res->seconds = usage.ru_utime.tv_sec;
-  res->nanoseconds = tv.tv_usec * 1000;
+  res->nanoseconds = (psnip_uint64_t) usage.ru_utime.tv_usec * 1000;
+  return 0;
 #else
   (void) res;
   return -2;
 #endif
-
-  return 0;
 }
 
 PSNIP_CLOCK__FUNCTION psnip_uint32_t
@@ -393,6 +394,7 @@ psnip_clock_monotonic_get_time (struct PsnipClockTimespec* res) {
   nsec *= ((psnip_uint64_t) tbi.numer) / ((psnip_uint64_t) tbi.denom);
   res->seconds = nsec / PSNIP_CLOCK_NSEC_PER_SEC;
   res->nanoseconds = nsec % PSNIP_CLOCK_NSEC_PER_SEC;
+  return 0;
 #elif defined(PSNIP_CLOCK_MONOTONIC_METHOD) && PSNIP_CLOCK_MONOTONIC_METHOD == PSNIP_CLOCK_METHOD_QUERYPERFORMANCECOUNTER
   LARGE_INTEGER t, f;
   if (QueryPerformanceCounter(&t) == 0)
@@ -405,15 +407,15 @@ psnip_clock_monotonic_get_time (struct PsnipClockTimespec* res) {
     res->nanoseconds /= f.QuadPart / PSNIP_CLOCK_NSEC_PER_SEC;
   else
     res->nanoseconds *= PSNIP_CLOCK_NSEC_PER_SEC / f.QuadPart;
+  return 0;
 #elif defined(PSNIP_CLOCK_MONOTONIC_METHOD) && PSNIP_CLOCK_MONOTONIC_METHOD == PSNIP_CLOCK_METHOD_GETTICKCOUNT64
   const ULONGLONG msec = GetTickCount64();
   res->seconds = msec / 1000;
-  res->nanoseconds = sec % 1000;
+  res->nanoseconds = (msec % 1000) * 1000000;
+  return 0;
 #else
   return -2;
 #endif
-
-  return 0;
 }
 
 /* Returns the number of ticks per second for the specified clock.
