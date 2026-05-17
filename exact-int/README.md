@@ -4,10 +4,13 @@ Lots of stuff in psnip (as well as outside of psnip) requires
 exact-width integer types.  C99 provides them in `<stdint.h>`, but
 sometimes you can't rely on C99 being available.
 
-This header will define macros for `psnip_(u)int(8,16,32,64)_t`, using
+This header will define macros for `psnip_(u)int(8,16,32,64)_t`, and
+optionally `psnip_(u)int24_t` on targets with native 24-bit integers (for
+example the eZ80), using
 methods a bit more portable than just blindly including `<stdint.h>`:
 
- * If `__(U)INTN_TYPE__` is defined, use those types.
+ * If `__(U)INTN_TYPE__` is defined, use those types (including `__INT24_TYPE__`
+   / `__UINT24_TYPE__` when provided by the compiler).
  * On platforms where we know `<stdint.h>` is available (such as if
    we're compiling in C99 mode), we include `<stdint.h>`.
  * Otherwise, if we're using Visual Studio, use types we know exist.
