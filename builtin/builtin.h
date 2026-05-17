@@ -333,6 +333,22 @@
 #  endif
 #endif
 
+#if defined(PSNIP_BUILTIN_SUFFIX_INT32) && PSNIP_BUILTIN_SUFFIX_INT32 == 3
+#  define PSNIP_BUILTIN__GNU_INT32(name) __builtin_##name
+#elif defined(PSNIP_BUILTIN_SUFFIX_INT32) && PSNIP_BUILTIN_SUFFIX_INT32 == 4
+#  define PSNIP_BUILTIN__GNU_INT32(name) __builtin_##name##l
+#elif defined(PSNIP_BUILTIN_SUFFIX_INT32) && PSNIP_BUILTIN_SUFFIX_INT32 == 5
+#  define PSNIP_BUILTIN__GNU_INT32(name) __builtin_##name##ll
+#endif
+
+#if defined(PSNIP_BUILTIN_SUFFIX_INT64) && PSNIP_BUILTIN_SUFFIX_INT64 == 3
+#  define PSNIP_BUILTIN__GNU_INT64(name) __builtin_##name
+#elif defined(PSNIP_BUILTIN_SUFFIX_INT64) && PSNIP_BUILTIN_SUFFIX_INT64 == 4
+#  define PSNIP_BUILTIN__GNU_INT64(name) __builtin_##name##l
+#elif defined(PSNIP_BUILTIN_SUFFIX_INT64) && PSNIP_BUILTIN_SUFFIX_INT64 == 5
+#  define PSNIP_BUILTIN__GNU_INT64(name) __builtin_##name##ll
+#endif
+
 /******
  *** GCC-style built-ins
  ******/
@@ -379,8 +395,8 @@
 #  define psnip_builtin_ffs(x)   __builtin_ffs(x)
 #  define psnip_builtin_ffsl(x)  __builtin_ffsl(x)
 #  define psnip_builtin_ffsll(x) __builtin_ffsll(x)
-#  define psnip_builtin_ffs32(x) PSNIP_BUILTIN__VARIANT_INT32(_,ffs)(x)
-#  define psnip_builtin_ffs64(x) PSNIP_BUILTIN__VARIANT_INT64(_,ffs)(x)
+#  define psnip_builtin_ffs32(x) PSNIP_BUILTIN__GNU_INT32(ffs)(x)
+#  define psnip_builtin_ffs64(x) PSNIP_BUILTIN__GNU_INT64(ffs)(x)
 #else
 #  if PSNIP_BUILTIN_MSVC_HAS_INTRIN(_BitScanForward, 14, 0)
 PSNIP_BUILTIN__FUNCTION
@@ -477,8 +493,8 @@ PSNIP_BUILTIN__FFS_DEFINE_PORTABLE(ffsll, long long)
 #  define psnip_builtin_clz(x)   __builtin_clz(x)
 #  define psnip_builtin_clzl(x)  __builtin_clzl(x)
 #  define psnip_builtin_clzll(x) __builtin_clzll(x)
-#  define psnip_builtin_clz32(x) PSNIP_BUILTIN__VARIANT_INT32(_,clz)(x)
-#  define psnip_builtin_clz64(x) PSNIP_BUILTIN__VARIANT_INT64(_,clz)(x)
+#  define psnip_builtin_clz32(x) PSNIP_BUILTIN__GNU_INT32(clz)(x)
+#  define psnip_builtin_clz64(x) PSNIP_BUILTIN__GNU_INT64(clz)(x)
 #else
 #  if PSNIP_BUILTIN_MSVC_HAS_INTRIN(_BitScanReverse,14,0)
 PSNIP_BUILTIN__FUNCTION
@@ -632,8 +648,8 @@ int psnip_builtin_clz64(psnip_uint64_t v) {
 #  define psnip_builtin_ctz(x)   __builtin_ctz(x)
 #  define psnip_builtin_ctzl(x)  __builtin_ctzl(x)
 #  define psnip_builtin_ctzll(x) __builtin_ctzll(x)
-#  define psnip_builtin_ctz32(x) PSNIP_BUILTIN__VARIANT_INT32(_,ctz)(x)
-#  define psnip_builtin_ctz64(x) PSNIP_BUILTIN__VARIANT_INT64(_,ctz)(x)
+#  define psnip_builtin_ctz32(x) PSNIP_BUILTIN__GNU_INT32(ctz)(x)
+#  define psnip_builtin_ctz64(x) PSNIP_BUILTIN__GNU_INT64(ctz)(x)
 #else
 #  if PSNIP_BUILTIN_MSVC_HAS_INTRIN(_BitScanForward, 14, 0)
 PSNIP_BUILTIN__FUNCTION
@@ -744,8 +760,8 @@ int psnip_builtin_ctz64(psnip_uint64_t v) {
 #  define psnip_builtin_parity(x)   __builtin_parity(x)
 #  define psnip_builtin_parityl(x)  __builtin_parityl(x)
 #  define psnip_builtin_parityll(x) __builtin_parityll(x)
-#  define psnip_builtin_parity32(x) PSNIP_BUILTIN__VARIANT_INT32(_,parity)(x)
-#  define psnip_builtin_parity64(x) PSNIP_BUILTIN__VARIANT_INT64(_,parity)(x)
+#  define psnip_builtin_parity32(x) PSNIP_BUILTIN__GNU_INT32(parity)(x)
+#  define psnip_builtin_parity64(x) PSNIP_BUILTIN__GNU_INT64(parity)(x)
 #else
 PSNIP_BUILTIN__PARITY_DEFINE_PORTABLE(parity, unsigned int)
 PSNIP_BUILTIN__PARITY_DEFINE_PORTABLE(parityl, unsigned long)
@@ -780,8 +796,8 @@ PSNIP_BUILTIN__PARITY_DEFINE_PORTABLE(parityll, unsigned long long)
 #  define psnip_builtin_popcount(x)   __builtin_popcount(x)
 #  define psnip_builtin_popcountl(x)  __builtin_popcountl(x)
 #  define psnip_builtin_popcountll(x) __builtin_popcountll(x)
-#  define psnip_builtin_popcount32(x) PSNIP_BUILTIN__VARIANT_INT32(_,popcount)(x)
-#  define psnip_builtin_popcount64(x) PSNIP_BUILTIN__VARIANT_INT64(_,popcount)(x)
+#  define psnip_builtin_popcount32(x) PSNIP_BUILTIN__GNU_INT32(popcount)(x)
+#  define psnip_builtin_popcount64(x) PSNIP_BUILTIN__GNU_INT64(popcount)(x)
 #else
 PSNIP_BUILTIN__POPCOUNT_DEFINE_PORTABLE(popcount, unsigned int)
 PSNIP_BUILTIN__POPCOUNT_DEFINE_PORTABLE(popcountl, unsigned long)
@@ -828,8 +844,8 @@ PSNIP_BUILTIN__POPCOUNT_DEFINE_PORTABLE(popcountll, unsigned long long)
 #    endif
 #  endif
 #  define psnip_builtin_clrsbll(x) __builtin_clrsbll(x)
-#  define psnip_builtin_clrsb32(x) PSNIP_BUILTIN__VARIANT_INT32(_,clrsb)(x)
-#  define psnip_builtin_clrsb64(x) PSNIP_BUILTIN__VARIANT_INT64(_,clrsb)(x)
+#  define psnip_builtin_clrsb32(x) PSNIP_BUILTIN__GNU_INT32(clrsb)(x)
+#  define psnip_builtin_clrsb64(x) PSNIP_BUILTIN__GNU_INT64(clrsb)(x)
 #else
 PSNIP_BUILTIN__CLRSB_DEFINE_PORTABLE(clrsb, clz, int)
 PSNIP_BUILTIN__CLRSB_DEFINE_PORTABLE(clrsbl, clzl, long)
