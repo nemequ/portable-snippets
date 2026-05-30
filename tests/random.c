@@ -77,10 +77,32 @@ test_random_fast(const MunitParameter params[], void* data) {
   return MUNIT_OK;
 }
 
+static MunitResult
+test_random_convenience(const MunitParameter params[], void* data) {
+  int i;
+
+  (void) params;
+  (void) data;
+
+  psnip_random_set_seed(1729);
+
+  for (i = 0; i < 100; ++i) {
+    const int value = psnip_random_int_range(PSNIP_RANDOM_SOURCE_REPRODUCIBLE, 3, 7);
+    munit_assert_int(value, >=, 3);
+    munit_assert_int(value, <=, 7);
+  }
+
+  munit_assert_double(psnip_random_double(PSNIP_RANDOM_SOURCE_REPRODUCIBLE), >=, 0.0);
+  munit_assert_double(psnip_random_double(PSNIP_RANDOM_SOURCE_REPRODUCIBLE), <, 1.0);
+
+  return MUNIT_OK;
+}
+
 static MunitTest test_suite_tests[] = {
   { (char*) "/random/secure",       test_random_secure,       NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL },
   { (char*) "/random/reproducible", test_random_reproducible, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL },
   { (char*) "/random/fast",         test_random_fast,         NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL },
+  { (char*) "/random/convenience",  test_random_convenience,  NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL },
   { NULL, NULL, NULL, NULL, MUNIT_TEST_OPTION_NONE, NULL }
 };
 

@@ -69,6 +69,18 @@ Note that, even if the fast source is implemented using the same
 algorithm as the reproducible source (i.e., PGC with a 32-bit state),
 the fast source will *not* alter the state of the reproducible PRNG.
 
+## Convenience functions
+
+In addition to `psnip_random_bytes`, the module provides helpers for common cases:
+
+```c
+psnip_uint32_t psnip_random_uint32   (enum PSnipRandomSource source);
+int            psnip_random_int_range(enum PSnipRandomSource source, int min, int max);
+double         psnip_random_double   (enum PSnipRandomSource source);
+```
+
+`psnip_random_int_range` returns a value in the inclusive `[min, max]` interval (swapping bounds when `min > max`). `psnip_random_double` returns a value in `[0, 1)`.
+
 ## Dependencies
 
 This module requires the following portable-snippet modules:
