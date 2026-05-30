@@ -14,3 +14,33 @@ whatever directory structure you like.
 ## Limitations
 
 This code currently only supports x86/x86-64 and ARM.
+
+## Usage
+
+Include `cpu/cpu.h` (and `once/once.h` if you do not rely on the automatic include). Feature detection is cached after the first call.
+
+```c
+#include "cpu/cpu.h"
+
+if (psnip_cpu_feature_check(PSNIP_CPU_FEATURE_X86_AVX2)) {
+  /* use AVX2-specific path */
+}
+
+int n = psnip_cpu_count(); /* logical processor count */
+```
+
+To require multiple features at once, pass a `NULL`-terminated array to `psnip_cpu_feature_check_many()`:
+
+```c
+enum PSnipCPUFeature features[] = {
+  PSNIP_CPU_FEATURE_X86_SSE4_1,
+  PSNIP_CPU_FEATURE_X86_POPCNT,
+  PSNIP_CPU_FEATURE_NONE
+};
+
+if (psnip_cpu_feature_check_many(features)) {
+  /* all listed features are present */
+}
+```
+
+See `tests/cpu.c` for comparisons against compiler builtins on x86.
