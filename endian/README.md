@@ -38,6 +38,21 @@ If you need (or prefer) to fall back on run-time detection,
 (`PSNIP_ENDIAN_LITTLE` or `PSNIP_ENDIAN_BIG`).  Note that the
 "run-time" detection will likely be optimized away by the compiler.
 
+## Usage
+
+Include `endian/endian.h` (and `exact-int/exact-int.h` when you want
+fixed-width typedefs). Convert host values to little-endian wire format:
+
+```c
+#include "endian/endian.h"
+
+uint32_t host = 0x12345678u;
+uint32_t le = psnip_endian_le32(host); /* byte-swaps on big-endian hosts */
+```
+
+At compile time, prefer `PSNIP_ENDIAN_ORDER` when defined; otherwise
+use `PSNIP_ENDIAN_ORDER_RT` for runtime detection (often constant-folded).
+
 ## Dependencies
 
 To maximize portability you should #include the exact-int module
