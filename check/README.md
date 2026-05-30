@@ -16,6 +16,22 @@ assertion should be considered undefined behavior when `NDEBUG` and/or
 `PSNIP_NDEBUG` is defined.  This allows the compiler to perform
 optimizations which would not otherwise be possible.
 
+## Usage
+
+Include `check/check.h` after optional `exact-int/exact-int.h`. Typed
+assertions print both operands on failure:
+
+```c
+#include "check/check.h"
+
+int x = 1, y = 2;
+psnip_assert_int(x, ==, y); /* prints values if the check fails */
+```
+
+For tests, pair with a small test runner (for example µnit) or define
+`PSNIP_CHECK_FAIL_DEFINED` and provide `psnip_check_fail()` when you
+need custom failure handling outside debug builds.
+
 ## Dependencies
 
 To maximize portability you should #include the exact-int module
