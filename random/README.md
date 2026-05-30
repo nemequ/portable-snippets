@@ -16,6 +16,24 @@ It returns 0 on success or, -1 if the source is not available (only
 possible with the secure source), -2 if you supplied an invalid source
 argument, or another negative number for other unexpected errors.
 
+## Usage
+
+Include `random/random.h` (and `exact-int/exact-int.h` if you have not
+defined `psnip_uint8_t` yourself). Fill a buffer from the reproducible
+source for deterministic tests:
+
+```c
+#include "random/random.h"
+
+psnip_uint8_t buf[16];
+if (psnip_random_bytes(PSNIP_RANDOM_SOURCE_REPRODUCIBLE, sizeof buf, buf) == 0) {
+  /* use buf */
+}
+```
+
+Use `PSNIP_RANDOM_SOURCE_SECURE` when you need OS-backed entropy; check
+for `-1` if the platform has no secure backend.
+
 ## Secure
 
 `PSNIP_RANDOM_SOURCE_SECURE` tries to obtain cryptographically secure
