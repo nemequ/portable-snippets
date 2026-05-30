@@ -398,3 +398,35 @@ psnip_random_bytes(enum PSnipRandomSource source,
 
   return -2;
 }
+
+psnip_uint32_t
+psnip_random_uint32(enum PSnipRandomSource source) {
+  psnip_uint32_t value = 0;
+  if (psnip_random_bytes(source, sizeof(value), (psnip_uint8_t*) &value) != 0)
+    return 0;
+  return value;
+}
+
+int
+psnip_random_int_range(enum PSnipRandomSource source, int min, int max) {
+  psnip_uint32_t span;
+  psnip_uint32_t offset;
+
+  if (min > max) {
+    const int tmp = min;
+    min = max;
+    max = tmp;
+  }
+
+  if (min == max)
+    return min;
+
+  span = (psnip_uint32_t) ((max - min) + 1);
+  offset = psnip_random_uint32(source) % span;
+  return min + (int) offset;
+}
+
+double
+psnip_random_double(enum PSnipRandomSource source) {
+  return psnip_random_uint32(source) * (1.0 / 4294967296.0);
+}

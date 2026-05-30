@@ -28,6 +28,9 @@ enum PSnipRandomSource {
 int            psnip_random_bytes    (enum PSnipRandomSource source,
 				      size_t length,
 				      psnip_uint8_t data[PSNIP_RANDOM_ARRAY_PARAM(length)]);
+psnip_uint32_t psnip_random_uint32   (enum PSnipRandomSource source);
+int            psnip_random_int_range(enum PSnipRandomSource source, int min, int max);
+double         psnip_random_double   (enum PSnipRandomSource source);
 psnip_uint32_t psnip_random_get_seed (void);
 void           psnip_random_set_seed (psnip_uint32_t seed);
 
