@@ -1086,18 +1086,6 @@ PSNIP_BUILTIN__BITREVERSE_DEFINE_PORTABLE(bitreverse, 64, psnip_uint64_t)
 #  if defined(PSNIP_BUILTIN__ENABLE_X86) && PSNIP_BUILTIN_GNU_HAS_BUILTIN(__rolw, 4, 5)
 #    define psnip_intrin_rotl8(value, shift) __rolb(value, shift)
 #    define psnip_intrin_rotl16(value, shift) __rolw(value, shift)
-#  elif defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotl8(psnip_uint8_t value, int shift) {
-  __asm__ ("rolb %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
-
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotl16(psnip_uint16_t value, int shift) {
-  __asm__ ("rolw %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
 #  else
 PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl8, psnip_uint8_t, unsigned char)
 PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl16, psnip_uint16_t, unsigned char)
@@ -1111,12 +1099,12 @@ PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl16, psnip_uint16_t, unsigned char)
 #if defined(PSNIP_BUILTIN__ENABLE_X86) && (PSNIP_BUILTIN_MSVC_HAS_INTRIN(_rotl, 13, 10) || PSNIP_BUILTIN_GNU_HAS_BUILTIN(_rotl, 4, 5) || defined(__INTEL_COMPILER))
 #  define psnip_intrin_rotl(value, shift) _rotl(value, shift)
 #else
-#  if defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotl(psnip_uint32_t value, int shift) {
-  __asm__ ("roll %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
+#  if defined(__has_builtin)
+#    if __has_builtin(__builtin_rotateleft32)
+#      define psnip_intrin_rotl(value, shift) ((psnip_uint32_t) __builtin_rotateleft32((unsigned int) (value), (unsigned int) (shift)))
+#    else
+PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl, psnip_uint32_t, int)
+#    endif
 #  else
 PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl, psnip_uint32_t, int)
 #  endif
@@ -1130,12 +1118,12 @@ PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl, psnip_uint32_t, int)
 #else
 #  if defined(__amd64) && PSNIP_BUILTIN_GNU_HAS_BUILTIN(__rolq, 4, 5)
 #    define psnip_intrin_rotl64(value, shift) __rolq(value, shift)
-#  elif defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint64_t psnip_intrin_rotl64(psnip_uint64_t value, int shift) {
-  __asm__ ("rolq %1, %0" : "+g" (value) : "cJ" ((psnip_uint8_t) shift));
-  return value;
-}
+#  elif defined(__has_builtin)
+#    if __has_builtin(__builtin_rotateleft64)
+#      define psnip_intrin_rotl64(value, shift) ((psnip_uint64_t) __builtin_rotateleft64((unsigned long long) (value), (unsigned int) (shift)))
+#    else
+PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl64, psnip_uint64_t, int)
+#    endif
 #  else
 PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl64, psnip_uint64_t, int)
 #  endif
@@ -1162,18 +1150,6 @@ PSNIP_BUILTIN_ROTL_DEFINE_PORTABLE(rotl64, psnip_uint64_t, int)
 #  if defined(PSNIP_BUILTIN__ENABLE_X86) && PSNIP_BUILTIN_GNU_HAS_BUILTIN(__rorw, 4, 5)
 #    define psnip_intrin_rotr8(value, shift) __rorb(value, shift)
 #    define psnip_intrin_rotr16(value, shift) __rorw(value, shift)
-#  elif defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotr8(psnip_uint8_t value, int shift) {
-  __asm__ ("rorb %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
-
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotr16(psnip_uint16_t value, int shift) {
-  __asm__ ("rorw %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
 #  else
 PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr8, psnip_uint8_t, unsigned char)
 PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr16, psnip_uint16_t, unsigned char)
@@ -1187,14 +1163,14 @@ PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr16, psnip_uint16_t, unsigned char)
 #if defined(PSNIP_BUILTIN__ENABLE_X86) && (PSNIP_BUILTIN_MSVC_HAS_INTRIN(_rotr, 13, 10) || PSNIP_BUILTIN_GNU_HAS_BUILTIN(_rotr, 4, 5) || defined(__INTEL_COMPILER))
 #  define psnip_intrin_rotr(value, shift) _rotr(value, shift)
 #else
-#  if defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint32_t psnip_intrin_rotr(psnip_uint32_t value, int shift) {
-  __asm__ ("rorl %1, %0" : "+g" (value) : "cI" ((psnip_uint8_t) shift));
-  return value;
-}
-#  elif defined(__ARM_ACLE) && (__ARM_ACLE >= 100)
+#  if defined(__ARM_ACLE) && (__ARM_ACLE >= 100)
 #    define psnip_intrin_rotr(value, shift) __ror(value, shift)
+#  elif defined(__has_builtin)
+#    if __has_builtin(__builtin_rotateright32)
+#      define psnip_intrin_rotr(value, shift) ((psnip_uint32_t) __builtin_rotateright32((unsigned int) (value), (unsigned int) (shift)))
+#    else
+PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr, psnip_uint32_t, int)
+#    endif
 #  else
 PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr, psnip_uint32_t, int)
 #  endif
@@ -1208,14 +1184,14 @@ PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr, psnip_uint32_t, int)
 #else
 #  if defined(__amd64) && PSNIP_BUILTIN_GNU_HAS_BUILTIN(__rorq, 4, 5)
 #    define psnip_intrin_rotr64(value, shift) __rorq(value, shift)
-#  elif defined(PSNIP_BUILTIN__ENABLE_X86) && !defined(_MSC_VER)
-PSNIP_BUILTIN__FUNCTION
-psnip_uint64_t psnip_intrin_rotr64(psnip_uint64_t value, int shift) {
-  __asm__ ("rorq %1, %0" : "+g" (value) : "cJ" ((psnip_uint8_t) shift));
-  return value;
-}
 #  elif defined(__ARM_ACLE) && (__ARM_ACLE >= 110)
 #    define psnip_intrin_rotr64(value, shift) __rorll(value, shift)
+#  elif defined(__has_builtin)
+#    if __has_builtin(__builtin_rotateright64)
+#      define psnip_intrin_rotr64(value, shift) ((psnip_uint64_t) __builtin_rotateright64((unsigned long long) (value), (unsigned int) (shift)))
+#    else
+PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr64, psnip_uint64_t, int)
+#    endif
 #  else
 PSNIP_BUILTIN_ROTR_DEFINE_PORTABLE(rotr64, psnip_uint64_t, int)
 #  endif
