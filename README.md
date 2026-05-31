@@ -34,6 +34,8 @@ Currently ready-to-use modules include:
    exact-width integer types (think `<stdint.h>`)
  * [clock](https://github.com/nemequ/portable-snippets/tree/master/clock) —
    cross-platform wall clock, CPU time, and monotonic time
+ * [cpu](https://github.com/nemequ/portable-snippets/tree/master/cpu) —
+   query CPU features such as ISA extension support
 
 There are also modules which may not yet be ready for widespread use, but
 would benefit greatly from testing:
