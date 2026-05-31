@@ -14,6 +14,20 @@ order of priority:
    Standard](https://www.securecoding.cert.org/confluence/display/c/INT32-C.+Ensure+that+operations+on+signed+integers+do+not+result+in+overflow)
    for details.
 
+## Usage
+
+Include `safe-math/safe-math.h`. The result pointer is written only when
+the operation does not overflow:
+
+```c
+#include "safe-math/safe-math.h"
+
+int sum;
+if (psnip_safe_int_add(&sum, a, b)) {
+  /* sum = a + b, no overflow */
+}
+```
+
 # APIs
 
 ## Preferred API
