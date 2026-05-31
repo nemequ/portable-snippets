@@ -22,3 +22,20 @@ On non-hosted platforms we *may* have to fall back on
 relatively exotic architectures you may end up with an error about
 stdlib.h being missing... if you have a good way to resolve that on
 your platform please contact us.
+
+## Usage
+
+Include `debug-trap/debug-trap.h`. In debug builds, failed assertions
+call into the platform trap/breakpoint helper:
+
+```c
+#include "debug-trap/debug-trap.h"
+
+void process(void* ptr) {
+  psnip_dbg_assert(ptr != NULL);
+  /* ... */
+}
+```
+
+Define `NDEBUG` (or `PSNIP_NDEBUG`) in release builds to strip checks.
+Call `psnip_trap()` directly when you need an unconditional breakpoint.
