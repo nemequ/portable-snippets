@@ -58,7 +58,14 @@ have problems it's likely others will, as well, so we would like to
 fix them.
 
 If you have something you would like to contribute, please file an
-issue or pull request.  If you'd like to help out by writing something
+issue or pull request. To build and run the test suite:
+
+```sh
+git submodule update --init --recursive
+mkdir -p tests/build && cd tests/build
+cmake .. && cmake --build . && ctest
+```
+  If you'd like to help out by writing something
 new, take a look at the ["enhancement"
 issues](https://github.com/nemequ/portable-snippets/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
 in our issue tracker for ideas.
