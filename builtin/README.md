@@ -52,6 +52,21 @@ int __builtin_ffsll(long long);
 Note that these are often provided as macros, the prototypes are for
 documentation only.
 
+## Usage
+
+Include `exact-int/exact-int.h` if needed, then `builtin/builtin.h`:
+
+```c
+#include "exact-int/exact-int.h"
+#include "builtin/builtin.h"
+
+int index = psnip_builtin_ffs32(value);   /* 1-based, 0 if value is 0 */
+int leading = psnip_builtin_clz32(value); /* leading zero count */
+```
+
+Define `PSNIP_BUILTIN_EMULATE_NATIVE` before the include to also expose
+missing compiler builtins (e.g. `__builtin_ffs` on MSVC).
+
 ## Dependencies
 
 To maximize portability you should #include the exact-int module
