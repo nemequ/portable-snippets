@@ -1,6 +1,6 @@
 # Portable Snippets
 
-This is a collection of public domain (CC0) code snippets written in C
+This is a collection of public domain ([CC0](COPYING.md)) code snippets written in C
 for performing various common tasks which are typically OS,
 architecture, and/or compiler-dependent.  Basically, our goal is to
 move those annoying preprocessor conditionals from your code to ours.
