@@ -17,6 +17,24 @@ atomics](http://www.pgroup.com/userforum/viewtopic.php?t=5504) but
 hopefully will soon, in the meantime you can use the OpenMP backend
 (just pass `-mp` to the compiler).
 
+## Usage
+
+Include `exact-int/exact-int.h` first if needed, then `atomic/atomic.h`:
+
+```c
+#include "exact-int/exact-int.h"
+#include "atomic/atomic.h"
+
+static psnip_atomic_int32 counter = PSNIP_ATOMIC_VAR_INIT(0);
+
+void increment(void) {
+  psnip_atomic_int32_add(&counter, 1);
+}
+```
+
+If atomics are unavailable, `PSNIP_ATOMIC_NOT_FOUND` is defined at
+include time — fall back to a mutex or skip atomic-dependent code paths.
+
 Most things are implemented with the preprocessor, but if they were
 functions the prototypes (the 64-bit versions, just s/64/32/ for the
 32-bit versions) would loo like:
