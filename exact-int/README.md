@@ -19,6 +19,21 @@ which means you're free to create your own definitions for these
 types.  This should help ensure that, if you already have exact-size
 types, portable-snippets will be compatible with them.
 
+## Usage
+
+Drop in `exact-int/exact-int.h` and use the `psnip_*` typedef macros
+where you would use `<stdint.h>` types:
+
+```c
+#include "exact-int/exact-int.h"
+
+psnip_uint32_t flags = 0;
+psnip_int64_t  offset = 1024;
+```
+
+Other portable-snippet headers include this automatically when they
+need a width-specific type you have not defined yourself.
+
 If are looking for a more complete portable implementation of
 `<stdint.h>` (for example, if you need the `UINT*_C` macros), there
 are several projects which aim to provide a more complete
